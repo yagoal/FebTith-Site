@@ -94,17 +94,17 @@ export function LoreWordHighlight({
         />
       </div>
 
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-        <div>
-          <p className="text-[length:var(--text-body)] font-semibold text-[var(--text-primary)]">
-            Scroll moment — Iluminação progressiva da Lore
-          </p>
-          <MetaText>
-            Role a página ou arraste o controle ao lado para acender cada frase da crônica.
-          </MetaText>
-        </div>
+      {showManualScrub && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+          <div>
+            <p className="text-[length:var(--text-body)] font-semibold text-[var(--text-primary)]">
+              Iluminação progressiva da Lore
+            </p>
+            <MetaText>
+              Acende progressivamente cada frase da crônica durante a leitura.
+            </MetaText>
+          </div>
 
-        {showManualScrub && (
           <div className="flex items-center gap-3">
             <label
               htmlFor="lore-scrub"
@@ -134,8 +134,8 @@ export function LoreWordHighlight({
               </button>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <p className="max-w-[34ch] font-[family-name:var(--font-display)] text-[length:clamp(1.625rem,3vw,2.5rem)] leading-[1.28] tracking-[var(--tracking-heading)]">
         {words.map((word, index) => {

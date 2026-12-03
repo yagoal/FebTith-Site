@@ -398,10 +398,10 @@ export function DesignSystemShowcase() {
                   </Card>
 
                   <Card interactive padding="lg" className="cursor-pointer">
-                    <CardTitle>Cartão interativo (passe o mouse)</CardTitle>
+                    <CardTitle>Cartão interativo</CardTitle>
                     <Prose muted className="mt-2">
-                      Usado apenas quando o cartão inteiro leva a um destino: eleva 2px e acende a
-                      borda dourada sutil.
+                      Usado quando o cartão inteiro leva a um destino: eleva 2px e acende a borda
+                      dourada sutil.
                     </Prose>
                   </Card>
                 </div>
@@ -549,12 +549,13 @@ export function DesignSystemShowcase() {
                 secondaryLabel="Leia a lore"
               />
 
-              {/* 2. Revelação Cinematográfica com Luz de Tocha no Cursor */}
+              {/* 2. Revelação Cinematográfica com Luz de Tocha */}
               <CinematicRevealFrame
+                showReplay
                 src="/assets/game/10-altar-subterraneo.jpg"
                 alt="Altar subterrâneo iluminado por velas em caverna de FebTith"
-                title="Revelação cinematográfica + feixe de tocha no cursor"
-                description="A cena nasce na penumbra e revela cor e contraste reais onde o mouse aponta."
+                title="Revelação cinematográfica"
+                description="Transição de penumbra para luz quente em capturas do jogo."
               />
 
               {/* 3. Atmosfera Dark Fantasy em Canvas 2D (Brasas + Spotlight + Pause) */}
@@ -565,8 +566,8 @@ export function DesignSystemShowcase() {
                       Atmosfera dark fantasy leve em Canvas 2D (72 brasas + tocha)
                     </CardTitle>
                     <Prose muted>
-                      Alternativa ultraleve sem gastar contexto WebGL adicional. Mova o cursor
-                      sobre o painel para guiar o feixe dourado e perturbar as brasas.
+                      Alternativa ultraleve sem gastar contexto WebGL adicional, com brasas em
+                      três planos de profundidade e luz dourada contida.
                     </Prose>
                     <MetaText tone="gold" className="tabular-nums">
                       72 partículas em 3 camadas · 0 WebGL extra · pausa automática em reduced motion
@@ -614,7 +615,7 @@ export function DesignSystemShowcase() {
                       Lift -2px · borda dourada · 180ms ease-out
                     </MetaText>
                   </div>
-                  <MetaText tone="gold">Passe o ponteiro aqui</MetaText>
+                  <MetaText tone="gold">Superfície interativa</MetaText>
                 </Card>
 
                 <Card padding="md" className="flex flex-col justify-between gap-4">

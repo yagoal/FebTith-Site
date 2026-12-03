@@ -42,8 +42,7 @@ export function ThreeShowcaseSection() {
           </CardTitle>
           <Prose muted>
             Medalhão metálico em relevo real (bumpMap + metalness PBR), anéis orbitais rúnicos,
-            partículas 3D e luz de tocha pontual que acompanha o ponteiro em tempo real. Você
-            também pode arrastar com o mouse para girar 360°.
+            partículas 3D e luz de tocha pontual dinâmica.
           </Prose>
         </div>
 

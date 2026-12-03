@@ -216,7 +216,7 @@ export function WorldPortal3D() {
         onPointerLeave={() => {
           pointerRef.current = { x: 0.5, y: 0.5, hovered: false };
         }}
-        className="relative aspect-video w-full cursor-crosshair overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)]"
+        className="relative aspect-video w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)]"
       >
         <Canvas
           dpr={[1, 2]}
@@ -228,10 +228,6 @@ export function WorldPortal3D() {
             <PortalMesh activeIndex={activeIndex} pointerRef={pointerRef} />
           </Suspense>
         </Canvas>
-
-        <div className="pointer-events-none absolute bottom-4 left-4 rounded-[var(--radius-sm)] border border-[var(--border-ornate)] bg-[var(--bg-void)]/80 px-3 py-1.5 text-[length:var(--text-sm)] text-[var(--text-primary)] backdrop-blur-sm">
-          Passe o mouse sobre a imagem para deformar a malha 3D em GLSL
-        </div>
       </div>
     </div>
   );

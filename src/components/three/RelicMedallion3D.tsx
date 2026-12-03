@@ -264,10 +264,6 @@ export function RelicMedallion3D() {
         </Suspense>
       </Canvas>
 
-      <div className="pointer-events-none absolute top-4 left-4 rounded-[var(--radius-sm)] border border-[var(--border-ornate)] bg-[var(--bg-void)]/80 px-3 py-1.5 text-[length:var(--text-sm)] text-[var(--text-muted)] backdrop-blur-sm">
-        Mova o mouse para iluminar · Arraste para girar 360°
-      </div>
-
       {!reducedMotion && (
         <button
           type="button"

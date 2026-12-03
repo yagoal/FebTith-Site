@@ -251,7 +251,7 @@ export function FebTithLanding() {
                 <Prose muted className="mt-4">
                   Do silêncio das dunas às muralhas de pedra e câmaras subterrâneas, FebTith
                   combina ambientação medieval sombria com combate direto em primeira pessoa.
-                  Alterne os cenários abaixo e mova o cursor sobre o palco 3D.
+                  Explore abaixo prévias dos cenários em desenvolvimento.
                 </Prose>
               </div>
               <div className="flex lg:justify-end">
@@ -281,13 +281,11 @@ export function FebTithLanding() {
               ))}
             </div>
 
-            {/* Destaque interativo de tocha no Altar Subterrâneo */}
+            {/* Destaque cinematográfico do Altar Subterrâneo */}
             <div className="mt-12">
               <CinematicRevealFrame
                 src="/assets/game/10-altar-subterraneo.jpg"
                 alt="Altar subterrâneo iluminado por velas em uma caverna de FebTith"
-                title="Exploração em áreas subterrâneas"
-                description="Prévias de iluminação e atmosfera sombria no editor. Mova o cursor para iluminar a câmara."
               />
             </div>
           </Container>

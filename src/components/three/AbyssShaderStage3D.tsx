@@ -296,9 +296,6 @@ export function AbyssShaderStage3D() {
         <p className="max-w-[44ch] font-[family-name:var(--font-display)] text-[length:clamp(1.5rem,2.6vw,2.25rem)] leading-[1.2] text-[var(--text-primary)] drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
           Névoa FBM em GLSL e 260 brasas 3D rodando direto na GPU.
         </p>
-        <p className="mt-3 text-[length:var(--text-sm)] font-medium text-[var(--text-primary)]/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-          Mova o cursor para guiar o feixe de luz através da fumaça.
-        </p>
       </div>
 
       {!reducedMotion && (
