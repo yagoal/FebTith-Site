@@ -53,18 +53,16 @@ export const siteConfig: FebTithSiteConfig = {
     {
       id: "tiktok",
       name: "TikTok",
-      handle: "@febtith",
+      handle: "@febtith1",
       description: "Clipes curtos de combate em primeira pessoa, bastidores e testes do mundo.",
-      href: process.env.NEXT_PUBLIC_FEBTITH_TIKTOK_URL ?? "https://www.tiktok.com/@febtith",
+      href: process.env.NEXT_PUBLIC_FEBTITH_TIKTOK_URL ?? "https://www.tiktok.com/@febtith1",
     },
     {
       id: "youtube",
       name: "YouTube",
-      handle: "As Crônicas de FebTith",
+      handle: "@febtith",
       description: "Diários de desenvolvimento completos, testes multiplayer e evolução do mapa.",
-      href:
-        process.env.NEXT_PUBLIC_FEBTITH_YOUTUBE_URL ??
-        "https://www.youtube.com/results?search_query=As+Cronicas+de+FebTith",
+      href: process.env.NEXT_PUBLIC_FEBTITH_YOUTUBE_URL ?? "https://youtube.com/@febtith",
     },
   ],
   features: defaultFeatureFlags,
