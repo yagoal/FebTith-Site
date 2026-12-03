@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 import type { FebTithFeatureFlags } from "@/lib/config/features";
-import type { StoreProduct } from "@/lib/adapters/store";
 import {
   AtmosphereCanvas,
   CinematicRevealFrame,
@@ -16,7 +15,6 @@ import {
 import { ThreeShowcaseSection } from "@/components/three";
 import {
   Accordion,
-  AuthPanel,
   Button,
   Card,
   CardTitle,
@@ -26,13 +24,14 @@ import {
   Footer,
   HairlineDivider,
   Input,
+  LauncherSoonButton,
   MediaFrame,
   MetaText,
   Navbar,
-  ProductCard,
   Prose,
   Section,
   SectionHeading,
+  SocialChannelCards,
   Tabs,
   type AccordionItemData,
 } from "@/components/ui";
@@ -118,31 +117,6 @@ const worldChapters: WorldChapter[] = [
   },
 ];
 
-const previewProducts: StoreProduct[] = [
-  {
-    id: "emblema-arvore-pin",
-    slug: "broche-arvore-dos-reis-caidos",
-    name: "Broche Árvore dos Reis Caídos",
-    summary: "Molde de item físico de apoio para a futura loja de arrecadação do projeto.",
-    priceCents: 6990,
-    currency: "BRL",
-    imageSrc: "/assets/brand/emblema-arvore.png",
-    imageAlt: "Emblema circular dourado da Árvore dos Reis Caídos",
-    available: false,
-  },
-  {
-    id: "espada-e-raizes-print",
-    slug: "poster-espada-e-raizes",
-    name: "Pôster Espada e Raízes",
-    summary: "Exemplo de cartão de souvenir preparado para integração futura com checkout.",
-    priceCents: 8990,
-    currency: "BRL",
-    imageSrc: "/assets/brand/emblema-espada-e-raizes.png",
-    imageAlt: "Emblema vertical da espada entrelaçada por raízes",
-    available: false,
-  },
-];
-
 export function DesignSystemShowcase() {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [activeMediaTab, setActiveMediaTab] = useState("cenarios");
@@ -178,7 +152,7 @@ export function DesignSystemShowcase() {
           { label: "Componentes", href: "#componentes" },
           { label: "3D WebGL", href: "#webgl-3d" },
           { label: "Motion", href: "#motion" },
-          { label: "Login e Loja", href: "#plug-and-play" },
+          { label: "Voltar ao site", href: "/" },
         ]}
         features={previewFlags}
       />
@@ -381,9 +355,7 @@ export function DesignSystemShowcase() {
                   <Button variant="ghost" size="md">
                     Acompanhar desenvolvimento
                   </Button>
-                  <Button variant="primary" size="md" disabled>
-                    Baixar launcher
-                  </Button>
+                  <LauncherSoonButton size="md" />
                 </div>
               </Card>
 
@@ -717,27 +689,19 @@ export function DesignSystemShowcase() {
           </Container>
         </Section>
 
-        {/* Módulos Futuros: Login e Loja */}
+        {/* Canais Oficiais */}
         <Section id="plug-and-play" surface="void" bordered>
           <Container>
             <div className="mb-10 max-w-[65ch]">
-              <SectionHeading>Componentes prontos para o servidor de Val</SectionHeading>
+              <SectionHeading>Canais oficiais e arquitetura futura</SectionHeading>
               <Prose muted className="mt-3">
-                O painel de autenticação segue exatamente o fluxo do launcher (E-mail, Discord e
-                Google) e os cartões de loja já estão preparados para a arrecadação de fundos.
-                Basta trocar o adapter stub pela API oficial.
+                Os módulos de autenticação (E-mail, Discord e Google), loja de souvenirs e painel
+                de conta permanecem prontos em código como contratos plug-and-play para ativação
+                futura via feature flags, sem aparecer na primeira versão pública do site.
               </Prose>
             </div>
 
-            <div className="grid items-start gap-8 lg:grid-cols-[420px_1fr]">
-              <AuthPanel />
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                {previewProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            </div>
+            <SocialChannelCards />
           </Container>
         </Section>
       </main>

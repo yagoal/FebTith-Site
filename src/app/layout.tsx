@@ -18,11 +18,18 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "FebTith — Design System e Componentes",
+  title: "FebTith — MMORPG Medieval de Fantasia Sombria",
   description:
-    "Sistema de design, tokens visuais e componentes plug-and-play do MMORPG medieval de fantasia sombria FebTith.",
+    "Toda jornada tem suas raízes. FebTith é um MMORPG medieval de fantasia sombria em desenvolvimento, com foco em exploração e combate principalmente em primeira pessoa.",
   icons: {
     icon: assetPath("/assets/brand/emblema-arvore.png"),
+  },
+  openGraph: {
+    title: "FebTith — MMORPG Medieval de Fantasia Sombria",
+    description:
+      "Toda jornada tem suas raízes. Conheça o jogo, acompanhe o desenvolvimento e leia a lore da Árvore dos Reis Caídos.",
+    locale: "pt_BR",
+    type: "website",
   },
 };
 

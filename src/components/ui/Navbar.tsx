@@ -7,6 +7,8 @@ import { assetPath } from "@/lib/assetPath";
 import { cn } from "@/lib/cn";
 import { siteConfig, type FebTithFeatureFlags } from "@/lib/config/features";
 import { ButtonLink } from "./Button";
+import { LauncherSoonButton } from "./LauncherSoonButton";
+import { SocialIconBar } from "./SocialLinks";
 
 export interface NavItem {
   label: string;
@@ -73,19 +75,19 @@ export function Navbar({
         !previewMode &&
           (scrolled
             ? "border-b border-[var(--border-ornate)] bg-[var(--bg-void)]"
-            : "border-b border-transparent bg-[var(--bg-void)]")
+            : "border-b border-[var(--border-subtle)]/70 bg-[var(--bg-void)]")
       )}
     >
-      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-[var(--container-max)] items-center justify-between gap-6 px-[var(--container-px)]">
+      <div className="mx-auto flex h-[84px] w-full max-w-[var(--container-max)] items-center justify-between gap-4 px-[var(--container-px)]">
         <Link
           href="/"
           aria-label="FebTith — página inicial"
           className="inline-flex shrink-0 items-center"
         >
           <img
-            src={assetPath("/assets/brand/logo-febtith.png")}
+            src={assetPath("/assets/brand/logo-febtith-nav.png")}
             alt="FebTith"
-            className="h-12 w-auto object-contain mix-blend-lighten sm:h-14"
+            className="h-11 w-auto object-contain mix-blend-lighten sm:h-13"
           />
         </Link>
 
@@ -107,6 +109,8 @@ export function Navbar({
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <SocialIconBar />
+
           {features.accountDashboardEnabled ? (
             <ButtonLink href="/conta" prefetch={false} variant="secondary" size="md">
               Minha conta
@@ -116,9 +120,12 @@ export function Navbar({
               Entrar na conta
             </ButtonLink>
           ) : (
-            <ButtonLink href="/#desenvolvimento" prefetch={false} variant="secondary" size="md">
-              Acompanhar desenvolvimento
-            </ButtonLink>
+            <LauncherSoonButton
+              downloadUrl={
+                features.launcherDownloadEnabled ? siteConfig.launcherDownloadUrl : null
+              }
+              size="md"
+            />
           )}
         </div>
 
@@ -153,7 +160,14 @@ export function Navbar({
             ))}
           </nav>
 
-          <div className="mt-5 border-t border-[var(--border-subtle)] pt-5">
+          <div className="mt-5 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                Canais oficiais
+              </span>
+              <SocialIconBar />
+            </div>
+
             {features.accountDashboardEnabled ? (
               <ButtonLink
                 href="/conta"
@@ -177,16 +191,13 @@ export function Navbar({
                 Entrar na conta
               </ButtonLink>
             ) : (
-              <ButtonLink
-                href="/#desenvolvimento"
-                prefetch={false}
-                variant="primary"
+              <LauncherSoonButton
+                downloadUrl={
+                  features.launcherDownloadEnabled ? siteConfig.launcherDownloadUrl : null
+                }
                 size="md"
                 fullWidth
-                onClick={() => setMobileOpen(false)}
-              >
-                Acompanhar desenvolvimento
-              </ButtonLink>
+              />
             )}
           </div>
         </div>
