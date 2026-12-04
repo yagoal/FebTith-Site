@@ -270,15 +270,18 @@ export function AbyssShaderStage3D() {
       onPointerLeave={() => {
         pointerRef.current = { x: 0.5, y: 0.5 };
       }}
-      className="relative h-[400px] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] sm:h-[440px]"
+      className="relative h-[400px] w-full max-w-full min-w-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] sm:h-[440px]"
     >
-      <Canvas
-        dpr={[1, 2]}
-        camera={{ position: [0, 0, 5], fov: 45 }}
-        gl={{ antialias: false, powerPreference: "high-performance" }}
-      >
-        <AbyssScene paused={paused || reducedMotion} pointerRef={pointerRef} />
-      </Canvas>
+      <div className="absolute inset-0">
+        <Canvas
+          dpr={[1, 2]}
+          camera={{ position: [0, 0, 5], fov: 45 }}
+          gl={{ antialias: false, powerPreference: "high-performance" }}
+          style={{ width: "100%", height: "100%", display: "block" }}
+        >
+          <AbyssScene paused={paused || reducedMotion} pointerRef={pointerRef} />
+        </Canvas>
+      </div>
 
       {/* Camada de conteúdo legível sobre o shader GLSL */}
       <div
@@ -289,7 +292,7 @@ export function AbyssShaderStage3D() {
         }}
       >
         <img
-          src={assetPath("/assets/brand/logo-febtith.png")}
+          src={assetPath("/assets/brand/logo-febtith.webp")}
           alt="FebTith"
           className="mb-4 h-16 w-auto object-contain mix-blend-lighten drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)] sm:h-20"
         />

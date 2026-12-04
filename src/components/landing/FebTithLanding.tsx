@@ -2,13 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { ArrowRight, Compass, Layers, Shield, Swords } from "lucide-react";
+import { ArrowRight, Compass, Layers, Play, Shield, Swords } from "lucide-react";
 import { siteConfig } from "@/lib/config/features";
 import {
   AtmosphereCanvas,
   CinematicRevealFrame,
   LoreWordHighlight,
 } from "@/components/motion";
+import { RelicLoader } from "@/components/three/RelicLoader";
 import {
   Accordion,
   Button,
@@ -38,11 +39,10 @@ const RelicMedallion3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[420px] w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] sm:h-[480px]">
-        <span className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-          Carregando relíquia 3D...
-        </span>
-      </div>
+      <RelicLoader
+        className="h-[340px] sm:h-[440px] lg:h-[480px]"
+        label="Preparando relíquia 3D de FebTith"
+      />
     ),
   }
 );
@@ -52,11 +52,10 @@ const WorldPortal3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex aspect-video w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)]">
-        <span className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-          Carregando portal de cenários 3D...
-        </span>
-      </div>
+      <RelicLoader
+        className="aspect-video"
+        label="Preparando portal de cenários de FebTith"
+      />
     ),
   }
 );
@@ -166,31 +165,31 @@ export function FebTithLanding() {
   const [followOpen, setFollowOpen] = useState(false);
 
   return (
-    <div className="min-h-dvh bg-[var(--bg-void)] text-[var(--text-primary)]">
+    <div className="min-h-dvh overflow-x-clip bg-[var(--bg-void)] text-[var(--text-primary)]">
       <Navbar activePath="/" />
 
-      <main id="conteudo-principal">
+      <main id="conteudo-principal" className="overflow-x-clip">
         {/* 1. HERO MONUMENTAL COM ATMOSFERA + RELÍQUIA 3D PBR */}
         <section
           id="inicio"
-          className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-void)]"
+          className="relative overflow-x-clip border-b border-[var(--border-subtle)] bg-[var(--bg-void)]"
         >
           <AtmosphereCanvas
             particleCount={64}
             className="rounded-none border-0"
           >
-            <Container className="py-12 md:py-20 lg:py-24">
-              <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-                <div className="flex flex-col gap-6">
-                  <div className="flex flex-col">
+            <Container className="py-10 sm:py-16 lg:py-24">
+              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+                <div className="flex min-w-0 max-w-full flex-col gap-6">
+                  <div className="flex min-w-0 flex-col">
                     <span className="block overflow-hidden pb-1">
-                      <DisplayHeading className="febtith-mask-line">
+                      <DisplayHeading className="febtith-mask-line break-words">
                         Toda jornada
                       </DisplayHeading>
                     </span>
                     <span className="block overflow-hidden pb-1">
                       <span
-                        className="febtith-mask-line block font-[family-name:var(--font-display)] text-[length:var(--text-display)] font-normal leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[var(--accent-gold)]"
+                        className="febtith-mask-line block break-words font-[family-name:var(--font-display)] text-[length:var(--text-display)] font-normal leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-[var(--accent-gold)]"
                         style={{ animationDelay: "100ms" }}
                       >
                         tem suas raízes.
@@ -204,24 +203,36 @@ export function FebTithLanding() {
                     style={{ animationDelay: "220ms" }}
                   />
 
-                  <Prose muted className="febtith-enter-delay-1">
+                  <Prose muted className="febtith-enter-delay-1 w-full">
                     FebTith é um MMORPG medieval de fantasia sombria em desenvolvimento, com foco
                     em exploração e combate principalmente em primeira pessoa.
                   </Prose>
 
                   <div className="febtith-enter-delay-2 flex flex-wrap items-center gap-3.5 pt-2">
-                    <ButtonLink href="/#o-jogo" prefetch={false} variant="primary" size="lg">
-                      <span>Conheça o jogo</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </ButtonLink>
+                    <a
+                      href={siteConfig.previewVideoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="febtith-btn febtith-gold-fill inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-6 py-3 text-[length:var(--text-body)] font-semibold shadow-[var(--shadow-gold-glow)] sm:w-auto"
+                    >
+                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <span>Ver uma prévia do jogo</span>
+                    </a>
 
-                    <ButtonLink href="/lore" prefetch={false} variant="secondary" size="lg">
+                    <ButtonLink
+                      href="/lore"
+                      prefetch={false}
+                      variant="secondary"
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
                       Leia a lore
                     </ButtonLink>
 
                     <Button
                       variant="ghost"
                       size="lg"
+                      className="w-full sm:w-auto"
                       onClick={() => setFollowOpen(true)}
                     >
                       Acompanhar desenvolvimento
@@ -234,7 +245,7 @@ export function FebTithLanding() {
                   </div>
                 </div>
 
-                <div>
+                <div className="w-full min-w-0 max-w-full">
                   <RelicMedallion3D />
                 </div>
               </div>
@@ -245,8 +256,8 @@ export function FebTithLanding() {
         {/* 2. O JOGO — PORTAL 3D INTERATIVO + GALERIA DE PRÉVIAS */}
         <Section id="o-jogo" surface="section">
           <Container>
-            <div className="mb-10 grid items-end gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
+            <div className="mb-10 grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <div className="min-w-0">
                 <SectionHeading>Um mundo sombrio erguido para exploração</SectionHeading>
                 <Prose muted className="mt-4">
                   Do silêncio das dunas às muralhas de pedra e câmaras subterrâneas, FebTith
@@ -254,21 +265,25 @@ export function FebTithLanding() {
                   Explore abaixo prévias dos cenários em desenvolvimento.
                 </Prose>
               </div>
-              <div className="flex lg:justify-end">
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={() => setFollowOpen(true)}
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <a
+                  href={siteConfig.previewVideoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="febtith-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-surface)] px-5 py-2.5 text-[length:var(--text-sm)] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-elevated)]"
                 >
-                  Ver diários nas redes sociais
-                </Button>
+                  <Play className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />
+                  <span>Assistir {siteConfig.previewVideoTitle}</span>
+                </a>
               </div>
             </div>
 
-            <WorldPortal3D />
+            <div className="w-full min-w-0 max-w-full">
+              <WorldPortal3D />
+            </div>
 
             {/* Galeria Editorial de Prévias */}
-            <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {galleryShots.map((shot) => (
                 <MediaFrame
                   key={shot.src}
@@ -307,24 +322,16 @@ export function FebTithLanding() {
                 <Button variant="primary" size="md" onClick={() => setFollowOpen(true)}>
                   Acompanhar desenvolvimento
                 </Button>
-                <LauncherSoonButton
-                  downloadUrl={
-                    siteConfig.features.launcherDownloadEnabled
-                      ? siteConfig.launcherDownloadUrl
-                      : null
-                  }
-                  size="md"
-                />
               </div>
             </div>
 
             {/* Dois blocos da mesma seção: O que já existe & O que vem a seguir */}
-            <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
-              <div>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+              <div className="min-w-0">
                 <h3 className="mb-5 font-[family-name:var(--font-display)] text-[length:clamp(1.375rem,2vw,1.75rem)] text-[var(--accent-gold)]">
                   O que já existe
                 </h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {alreadyBuiltItems.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -340,7 +347,7 @@ export function FebTithLanding() {
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="mb-5 font-[family-name:var(--font-display)] text-[length:clamp(1.375rem,2vw,1.75rem)] text-[var(--accent-gold)]">
                   O que vem a seguir
                 </h3>
@@ -356,14 +363,14 @@ export function FebTithLanding() {
               </div>
             </div>
 
-            {/* Prévia interativa do Launcher Windows */}
+            {/* Prévia interativa do Launcher Windows (único lugar com o botão Baixar launcher em breve) */}
             <div className="mt-14">
               <Card padding="lg" className="bg-[var(--bg-section)]">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <CardTitle as="h3">Launcher dedicado para Windows</CardTitle>
+                    <CardTitle as="h3">Launcher para Windows — em desenvolvimento</CardTitle>
                     <MetaText className="mt-1">
-                      Prévias das quatro áreas já estruturadas no launcher em desenvolvimento
+                      Prévias das quatro áreas já estruturadas no launcher dedicado para Windows
                       (v0.1.3).
                     </MetaText>
                   </div>

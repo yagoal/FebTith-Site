@@ -3,32 +3,21 @@
 import dynamic from "next/dynamic";
 import { Card } from "@/components/ui/Card";
 import { CardTitle, MetaText, Prose } from "@/components/ui/Typography";
-
-function StageFallback({ heightClass }: { heightClass: string }) {
-  return (
-    <div
-      className={`flex w-full items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] ${heightClass}`}
-    >
-      <span className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-        Inicializando cena 3D WebGL...
-      </span>
-    </div>
-  );
-}
+import { RelicLoader } from "./RelicLoader";
 
 const RelicMedallion3D = dynamic(
   () => import("./RelicMedallion3D").then((mod) => mod.RelicMedallion3D),
-  { ssr: false, loading: () => <StageFallback heightClass="h-[420px] sm:h-[480px]" /> }
+  { ssr: false, loading: () => <RelicLoader className="h-[340px] sm:h-[440px] lg:h-[480px]" /> }
 );
 
 const AbyssShaderStage3D = dynamic(
   () => import("./AbyssShaderStage3D").then((mod) => mod.AbyssShaderStage3D),
-  { ssr: false, loading: () => <StageFallback heightClass="h-[400px] sm:h-[440px]" /> }
+  { ssr: false, loading: () => <RelicLoader className="h-[400px] sm:h-[440px]" /> }
 );
 
 const WorldPortal3D = dynamic(
   () => import("./WorldPortal3D").then((mod) => mod.WorldPortal3D),
-  { ssr: false, loading: () => <StageFallback heightClass="aspect-video" /> }
+  { ssr: false, loading: () => <RelicLoader className="aspect-video" /> }
 );
 
 export function ThreeShowcaseSection() {

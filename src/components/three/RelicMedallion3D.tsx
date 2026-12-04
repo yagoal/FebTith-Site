@@ -19,7 +19,7 @@ function MedallionMesh({ paused, pointerRef }: MedallionSceneProps) {
   const torchLightRef = useRef<THREE.PointLight>(null);
   const particlesRef = useRef<THREE.Points>(null);
 
-  const emblemTex = useLoader(THREE.TextureLoader, assetPath("/assets/brand/emblema-arvore.png"));
+  const emblemTex = useLoader(THREE.TextureLoader, assetPath("/assets/brand/emblema-arvore.webp"));
 
   useEffect(() => {
     emblemTex.colorSpace = THREE.SRGBColorSpace;
@@ -252,17 +252,20 @@ export function RelicMedallion3D() {
       onPointerLeave={() => {
         pointerRef.current = { x: 0.25, y: 0.15 };
       }}
-      className="relative h-[420px] w-full cursor-grab overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] active:cursor-grabbing sm:h-[480px]"
+      className="relative h-[340px] w-full max-w-full min-w-0 cursor-grab overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)] active:cursor-grabbing sm:h-[440px] lg:h-[480px]"
     >
-      <Canvas
-        dpr={[1, 2]}
-        camera={{ position: [0, 0, 5.4], fov: 40 }}
-        gl={{ antialias: true, powerPreference: "high-performance" }}
-      >
-        <Suspense fallback={null}>
-          <MedallionMesh paused={paused || reducedMotion} pointerRef={pointerRef} />
-        </Suspense>
-      </Canvas>
+      <div className="absolute inset-0">
+        <Canvas
+          dpr={[1, 2]}
+          camera={{ position: [0, 0, 5.4], fov: 40 }}
+          gl={{ antialias: true, powerPreference: "high-performance" }}
+          style={{ width: "100%", height: "100%", display: "block" }}
+        >
+          <Suspense fallback={null}>
+            <MedallionMesh paused={paused || reducedMotion} pointerRef={pointerRef} />
+          </Suspense>
+        </Canvas>
+      </div>
 
       {!reducedMotion && (
         <button

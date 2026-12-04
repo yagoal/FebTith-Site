@@ -93,7 +93,7 @@ export function HeroEntrance({
 
         <div className="flex justify-center">
           <img
-            src={assetPath("/assets/brand/emblema-arvore.png")}
+            src={assetPath("/assets/brand/emblema-arvore.webp")}
             alt="Emblema da Árvore dos Reis Caídos"
             className="febtith-emblem-settle h-56 w-56 object-contain mix-blend-lighten sm:h-64 sm:w-64"
           />

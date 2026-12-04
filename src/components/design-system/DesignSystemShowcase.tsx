@@ -198,7 +198,7 @@ export function DesignSystemShowcase() {
 
               <div className="flex justify-center lg:justify-end">
                 <img
-                  src={assetPath("/assets/brand/emblema-arvore.png")}
+                  src={assetPath("/assets/brand/emblema-arvore.webp")}
                   alt="Emblema da Árvore dos Reis Caídos de FebTith"
                   className="h-64 w-64 object-contain mix-blend-lighten sm:h-72 sm:w-72"
                 />
@@ -476,17 +476,17 @@ export function DesignSystemShowcase() {
                       content: (
                         <div className="grid gap-4 sm:grid-cols-3">
                           <MediaFrame
-                            src="/assets/brand/logo-febtith.png"
+                            src="/assets/brand/logo-febtith.webp"
                             alt="Logotipo oficial de FebTith"
                             ratio="4/3"
                           />
                           <MediaFrame
-                            src="/assets/brand/emblema-arvore.png"
+                            src="/assets/brand/emblema-arvore.webp"
                             alt="Emblema da Árvore dos Reis Caídos"
                             ratio="4/3"
                           />
                           <MediaFrame
-                            src="/assets/brand/emblema-espada-e-raizes.png"
+                            src="/assets/brand/emblema-espada-e-raizes.webp"
                             alt="Emblema de espada e raízes de FebTith"
                             ratio="4/3"
                           />
@@ -576,7 +576,7 @@ export function DesignSystemShowcase() {
 
                   <div className="flex justify-center">
                     <img
-                      src={assetPath("/assets/brand/emblema-espada-e-raizes.png")}
+                      src={assetPath("/assets/brand/emblema-espada-e-raizes.webp")}
                       alt="Emblema de espada e raízes sobre brasas douradas"
                       className="h-52 w-52 object-contain mix-blend-lighten sm:h-60 sm:w-60"
                     />

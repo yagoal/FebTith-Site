@@ -216,18 +216,21 @@ export function WorldPortal3D() {
         onPointerLeave={() => {
           pointerRef.current = { x: 0.5, y: 0.5, hovered: false };
         }}
-        className="relative aspect-video w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)]"
+        className="relative aspect-video w-full max-w-full min-w-0 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-void)]"
       >
-        <Canvas
-          dpr={[1, 2]}
-          camera={{ position: [0, 0, 4.65], fov: 44 }}
-          gl={{ antialias: true, powerPreference: "high-performance" }}
-        >
-          <color attach="background" args={["#090A09"]} />
-          <Suspense fallback={null}>
-            <PortalMesh activeIndex={activeIndex} pointerRef={pointerRef} />
-          </Suspense>
-        </Canvas>
+        <div className="absolute inset-0">
+          <Canvas
+            dpr={[1, 2]}
+            camera={{ position: [0, 0, 4.65], fov: 44 }}
+            gl={{ antialias: true, powerPreference: "high-performance" }}
+            style={{ width: "100%", height: "100%", display: "block" }}
+          >
+            <color attach="background" args={["#090A09"]} />
+            <Suspense fallback={null}>
+              <PortalMesh activeIndex={activeIndex} pointerRef={pointerRef} />
+            </Suspense>
+          </Canvas>
+        </div>
       </div>
     </div>
   );

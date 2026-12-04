@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, Play, X } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 import { cn } from "@/lib/cn";
 import { siteConfig, type FebTithFeatureFlags } from "@/lib/config/features";
 import { ButtonLink } from "./Button";
-import { LauncherSoonButton } from "./LauncherSoonButton";
 import { SocialIconBar } from "./SocialLinks";
 
 export interface NavItem {
@@ -85,7 +84,7 @@ export function Navbar({
           className="inline-flex shrink-0 items-center"
         >
           <img
-            src={assetPath("/assets/brand/logo-febtith-nav.png")}
+            src={assetPath("/assets/brand/logo-febtith-nav.webp")}
             alt="FebTith"
             className="h-11 w-auto object-contain mix-blend-lighten sm:h-13"
           />
@@ -120,12 +119,15 @@ export function Navbar({
               Entrar na conta
             </ButtonLink>
           ) : (
-            <LauncherSoonButton
-              downloadUrl={
-                features.launcherDownloadEnabled ? siteConfig.launcherDownloadUrl : null
-              }
-              size="md"
-            />
+            <a
+              href={siteConfig.previewVideoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="febtith-btn febtith-gold-fill inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-4 py-2.5 text-[length:var(--text-sm)] font-semibold shadow-[var(--shadow-gold-glow)] whitespace-nowrap"
+            >
+              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              <span>Ver uma prévia do jogo</span>
+            </a>
           )}
         </div>
 
@@ -191,13 +193,16 @@ export function Navbar({
                 Entrar na conta
               </ButtonLink>
             ) : (
-              <LauncherSoonButton
-                downloadUrl={
-                  features.launcherDownloadEnabled ? siteConfig.launcherDownloadUrl : null
-                }
-                size="md"
-                fullWidth
-              />
+              <a
+                href={siteConfig.previewVideoUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="febtith-btn febtith-gold-fill inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-5 py-2.5 text-[length:var(--text-sm)] font-semibold shadow-[var(--shadow-gold-glow)]"
+              >
+                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                <span>Ver uma prévia do jogo</span>
+              </a>
             )}
           </div>
         </div>

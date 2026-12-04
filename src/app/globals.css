@@ -298,6 +298,48 @@ body {
   animation: febtith-eq 1.25s ease-in-out 0.4s infinite;
 }
 
+@keyframes febtith-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes febtith-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes febtith-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.febtith-orbit-cw {
+  animation: febtith-spin-cw 2.6s linear infinite;
+}
+
+.febtith-orbit-ccw {
+  animation: febtith-spin-ccw 3.8s linear infinite;
+}
+
+.febtith-pulse-soft {
+  animation: febtith-soft-pulse 2.2s ease-in-out infinite;
+}
+
 /* Redução de movimento obrigatória */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -314,7 +356,10 @@ body {
   .febtith-enter-delay-2,
   .febtith-eq-bar-1,
   .febtith-eq-bar-2,
-  .febtith-eq-bar-3 {
+  .febtith-eq-bar-3,
+  .febtith-orbit-cw,
+  .febtith-orbit-ccw,
+  .febtith-pulse-soft {
     animation: none;
   }
 

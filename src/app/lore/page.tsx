@@ -59,7 +59,7 @@ export default function LorePage() {
 
                 <div className="flex justify-center lg:justify-end">
                   <img
-                    src={assetPath("/assets/brand/emblema-arvore.png")}
+                    src={assetPath("/assets/brand/emblema-arvore.webp")}
                     alt="Emblema da Árvore dos Reis Caídos"
                     className="febtith-emblem-settle h-64 w-64 object-contain mix-blend-lighten sm:h-72 sm:w-72"
                   />

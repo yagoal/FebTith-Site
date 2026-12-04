@@ -24,8 +24,14 @@ export interface SocialChannel {
 export interface FebTithSiteConfig {
   name: string;
   tagline: string;
+  previewVideoUrl: string;
+  previewVideoTitle: string;
   apiBaseUrl: string | null;
   launcherDownloadUrl: string | null;
+  developer: {
+    name: string;
+    url: string;
+  };
   socials: SocialChannel[];
   features: FebTithFeatureFlags;
 }
@@ -40,8 +46,14 @@ export const defaultFeatureFlags: FebTithFeatureFlags = {
 export const siteConfig: FebTithSiteConfig = {
   name: "FebTith",
   tagline: "Toda jornada tem suas raízes.",
+  previewVideoUrl: "https://www.youtube.com/shorts/WUS1P8QKAj8",
+  previewVideoTitle: "Catacumbas de Atroel",
   apiBaseUrl: process.env.NEXT_PUBLIC_FEBTITH_API_URL ?? null,
   launcherDownloadUrl: process.env.NEXT_PUBLIC_FEBTITH_LAUNCHER_URL ?? null,
+  developer: {
+    name: "YY Solutions Tecnologia",
+    url: "https://www.yysolutions.com.br",
+  },
   socials: [
     {
       id: "instagram",
