@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
 import { assetPath } from "@/lib/assetPath";
+import { AmbientAudioPlayer } from "@/components/ui/AmbientAudioPlayer";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -45,6 +46,7 @@ export default function RootLayout({
           Ir para o conteúdo principal
         </a>
         {children}
+        <AmbientAudioPlayer />
       </body>
     </html>
   );

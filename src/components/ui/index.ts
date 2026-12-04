@@ -1,4 +1,5 @@
 export * from "./Accordion";
+export * from "./AmbientAudioPlayer";
 export * from "./AuthPanel";
 export * from "./Button";
 export * from "./Card";
