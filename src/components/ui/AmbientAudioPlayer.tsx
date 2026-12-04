@@ -5,25 +5,37 @@ import { Volume1, Volume2, VolumeX } from "lucide-react";
 import { assetPath } from "@/lib/assetPath";
 import { cn } from "@/lib/cn";
 
-const STORAGE_MUTED_KEY = "febtith_audio_muted";
-const STORAGE_VOLUME_KEY = "febtith_audio_volume";
-const DEFAULT_VOLUME = 0.2;
+const STORAGE_MUTED_KEY = "febtith_audio_v2_muted";
+const STORAGE_VOLUME_KEY = "febtith_audio_v2_volume";
+
+/**
+ * Calibração de ganho para trilha de fundo:
+ * - Slider começa em 50% (bem suave, só dando o clima)
+ * - 100% no slider equivale a 22% de volume real do MP3 (nunca estoura o ouvido)
+ */
+const DEFAULT_UI_VOLUME = 0.5;
+const MAX_AUDIO_GAIN = 0.22;
+
+function toRealGain(uiVolume: number): number {
+  const clamped = Math.max(0, Math.min(1, uiVolume));
+  // Curva suave: 50% no slider -> ~9.5% real; 100% no slider -> 22% real
+  return Math.pow(clamped, 1.2) * MAX_AUDIO_GAIN;
+}
 
 /**
  * Trilha sonora ambiente de FebTith (global entre rotas):
- * - Inicia bem leve (20%) com fade-in suave de ~1.2s
- * - Respeita autoplay dos navegadores: inicia automaticamente na primeira interação
- *   caso o navegador bloqueie o autoplay inicial (salvo se o usuário mutou antes)
- * - Botão direto para desativar/ativar + slider fino de volume acessível
+ * - Nasce ligada por padrão em 50% (som suave de fundo) com fade-in de 1.2s
+ * - Se o navegador bloquear autoplay inicial, entra automaticamente no 1º gesto na página
+ * - Botão direto para desativar/ativar + slider de volume (0%–100%)
  * - Pausa automaticamente quando a aba fica em segundo plano
  */
 export function AmbientAudioPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number>(0);
   const userMutedRef = useRef<boolean>(false);
-  const volumeRef = useRef<number>(DEFAULT_VOLUME);
+  const uiVolumeRef = useRef<number>(DEFAULT_UI_VOLUME);
 
-  const [volume, setVolume] = useState<number>(DEFAULT_VOLUME);
+  const [uiVolume, setUiVolume] = useState<number>(DEFAULT_UI_VOLUME);
   const [muted, setMuted] = useState<boolean>(false);
   const [playing, setPlaying] = useState<boolean>(false);
   const [sliderOpenMobile, setSliderOpenMobile] = useState<boolean>(false);
@@ -36,7 +48,7 @@ export function AmbientAudioPlayer() {
   }, []);
 
   const fadeVolumeTo = useCallback(
-    (audio: HTMLAudioElement, target: number, durationMs: number, onDone?: () => void) => {
+    (audio: HTMLAudioElement, targetGain: number, durationMs: number, onDone?: () => void) => {
       cancelFade();
       const startVol = audio.volume;
       const startTime = performance.now();
@@ -44,7 +56,7 @@ export function AmbientAudioPlayer() {
       function step(now: number) {
         const t = Math.min(1, (now - startTime) / Math.max(1, durationMs));
         const eased = 1 - Math.pow(1 - t, 3);
-        audio.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * eased));
+        audio.volume = Math.max(0, Math.min(1, startVol + (targetGain - startVol) * eased));
         if (t < 1) {
           fadeRafRef.current = window.requestAnimationFrame(step);
         } else {
@@ -62,15 +74,15 @@ export function AmbientAudioPlayer() {
     const audio = audioRef.current;
     if (!audio || userMutedRef.current) return false;
 
-    const targetVol = volumeRef.current;
-    if (targetVol <= 0.001) return false;
+    const targetGain = toRealGain(uiVolumeRef.current);
+    if (targetGain <= 0.0005) return false;
 
     try {
       audio.muted = false;
       audio.volume = 0;
       await audio.play();
       setPlaying(true);
-      fadeVolumeTo(audio, targetVol, 1200);
+      fadeVolumeTo(audio, targetGain, 1200);
       return true;
     } catch {
       setPlaying(false);
@@ -79,7 +91,6 @@ export function AmbientAudioPlayer() {
   }, [fadeVolumeTo]);
 
   useEffect(() => {
-    // Restaurar preferências salvas do visitante
     try {
       const savedMuted = window.localStorage.getItem(STORAGE_MUTED_KEY);
       const savedVol = window.localStorage.getItem(STORAGE_VOLUME_KEY);
@@ -87,8 +98,8 @@ export function AmbientAudioPlayer() {
       if (savedVol !== null) {
         const parsed = Number(savedVol);
         if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 1) {
-          volumeRef.current = parsed;
-          setVolume(parsed);
+          uiVolumeRef.current = parsed;
+          setUiVolume(parsed);
         }
       }
 
@@ -97,7 +108,7 @@ export function AmbientAudioPlayer() {
         setMuted(true);
       }
     } catch {
-      // localStorage indisponível em modo privado restrito
+      // localStorage indisponível
     }
 
     let armedUnlock = false;
@@ -107,10 +118,10 @@ export function AmbientAudioPlayer() {
       armedUnlock = false;
       window.removeEventListener("pointerdown", handleFirstInteraction);
       window.removeEventListener("keydown", handleFirstInteraction);
+      window.removeEventListener("touchstart", handleFirstInteraction);
     }
 
     async function handleFirstInteraction(event: Event) {
-      // Se o clique já foi diretamente dentro do controle de áudio, deixa o próprio botão decidir
       const target = event.target as HTMLElement | null;
       if (target?.closest("[data-febtith-audio-control]")) {
         removeUnlockListeners();
@@ -123,13 +134,13 @@ export function AmbientAudioPlayer() {
       }
     }
 
-    // Tenta iniciar suavemente ao carregar; se bloqueado pelo browser, arma para o 1º gesto
     if (!userMutedRef.current) {
       startPlayback().then((started) => {
         if (!started && !userMutedRef.current) {
           armedUnlock = true;
           window.addEventListener("pointerdown", handleFirstInteraction, { passive: true });
           window.addEventListener("keydown", handleFirstInteraction, { passive: true });
+          window.addEventListener("touchstart", handleFirstInteraction, { passive: true });
         }
       });
     }
@@ -142,7 +153,7 @@ export function AmbientAudioPlayer() {
           cancelFade();
           audio.pause();
         }
-      } else if (!userMutedRef.current && volumeRef.current > 0.001) {
+      } else if (!userMutedRef.current && uiVolumeRef.current > 0.001) {
         startPlayback();
       }
     }
@@ -156,10 +167,10 @@ export function AmbientAudioPlayer() {
     };
   }, [cancelFade, startPlayback]);
 
-  function persistState(nextMuted: boolean, nextVolume: number) {
+  function persistState(nextMuted: boolean, nextUiVolume: number) {
     try {
       window.localStorage.setItem(STORAGE_MUTED_KEY, String(nextMuted));
-      window.localStorage.setItem(STORAGE_VOLUME_KEY, String(nextVolume));
+      window.localStorage.setItem(STORAGE_VOLUME_KEY, String(nextUiVolume));
     } catch {
       // ignorar
     }
@@ -169,11 +180,12 @@ export function AmbientAudioPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
 
+    // Se o som está ativo (ou armado esperando o 1º clique), clicar desativa se já está tocando;
+    // se ainda estava bloqueado pelo navegador antes do 1º gesto, o 1º clique inicia a música!
     if (!muted && playing) {
-      // Desativar com fade-out suave
       userMutedRef.current = true;
       setMuted(true);
-      persistState(true, volumeRef.current);
+      persistState(true, uiVolumeRef.current);
       fadeVolumeTo(audio, 0, 320, () => {
         audio.pause();
         setPlaying(false);
@@ -181,10 +193,22 @@ export function AmbientAudioPlayer() {
       return;
     }
 
-    // Ativar som (se o volume estava em 0, volta para 20%)
-    const restoredVol = volumeRef.current <= 0.01 ? DEFAULT_VOLUME : volumeRef.current;
-    volumeRef.current = restoredVol;
-    setVolume(restoredVol);
+    if (!muted && !playing) {
+      // Estava ligado por padrão mas aguardando gesto do browser: tenta iniciar agora;
+      // se já puder mutar explicitamente, o próximo clique muta
+      const started = await startPlayback();
+      if (!started) {
+        userMutedRef.current = true;
+        setMuted(true);
+        persistState(true, uiVolumeRef.current);
+      }
+      return;
+    }
+
+    // Estava mutado: reativa em 50% (se estava zerado) ou no último volume
+    const restoredVol = uiVolumeRef.current <= 0.01 ? DEFAULT_UI_VOLUME : uiVolumeRef.current;
+    uiVolumeRef.current = restoredVol;
+    setUiVolume(restoredVol);
     userMutedRef.current = false;
     setMuted(false);
     persistState(false, restoredVol);
@@ -192,14 +216,14 @@ export function AmbientAudioPlayer() {
   }
 
   async function handleVolumeChange(nextPercent: number) {
-    const nextVol = Math.max(0, Math.min(1, nextPercent / 100));
-    volumeRef.current = nextVol;
-    setVolume(nextVol);
+    const nextUi = Math.max(0, Math.min(1, nextPercent / 100));
+    uiVolumeRef.current = nextUi;
+    setUiVolume(nextUi);
 
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (nextVol <= 0.001) {
+    if (nextUi <= 0.001) {
       userMutedRef.current = true;
       setMuted(true);
       cancelFade();
@@ -212,12 +236,13 @@ export function AmbientAudioPlayer() {
 
     userMutedRef.current = false;
     setMuted(false);
-    persistState(false, nextVol);
+    persistState(false, nextUi);
 
+    const realGain = toRealGain(nextUi);
     if (audio.paused) {
       try {
         audio.muted = false;
-        audio.volume = nextVol;
+        audio.volume = realGain;
         await audio.play();
         setPlaying(true);
       } catch {
@@ -225,12 +250,13 @@ export function AmbientAudioPlayer() {
       }
     } else {
       cancelFade();
-      audio.volume = nextVol;
+      audio.volume = realGain;
     }
   }
 
-  const isAudible = !muted && playing && volume > 0.001;
-  const percent = Math.round((muted ? 0 : volume) * 100);
+  // Estado visual reflete se a trilha está ativada (não fica "Mudo" só por bloqueio de autoplay)
+  const isEnabled = !muted && uiVolume > 0.001;
+  const percent = Math.round((muted ? 0 : uiVolume) * 100);
 
   return (
     <div
@@ -243,62 +269,60 @@ export function AmbientAudioPlayer() {
         ref={audioRef}
         src={assetPath("/assets/audio/febtith-ambient.mp3")}
         loop
-        preload="none"
+        preload="auto"
       />
 
       <button
         type="button"
         onClick={toggleMute}
-        aria-pressed={isAudible}
-        aria-label={isAudible ? "Desativar música de fundo" : "Ativar música de fundo"}
-        title={isAudible ? "Desativar música" : "Ativar música"}
+        aria-pressed={isEnabled}
+        aria-label={isEnabled ? "Desativar música de fundo" : "Ativar música de fundo"}
+        title={isEnabled ? "Desativar música" : "Ativar música"}
         className={cn(
           "inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border px-3 text-[length:var(--text-sm)] font-medium transition-[border-color,color,background-color] duration-[150ms] ease-out",
-          isAudible
+          isEnabled
             ? "border-[var(--border-gold)] bg-[var(--accent-gold-subtle)] text-[var(--accent-gold)]"
             : "border-transparent bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--border-ornate)] hover:text-[var(--text-primary)]"
         )}
       >
-        {muted || volume <= 0.001 ? (
+        {!isEnabled ? (
           <VolumeX className="h-4 w-4 shrink-0" aria-hidden="true" />
-        ) : volume < 0.45 ? (
+        ) : uiVolume < 0.45 ? (
           <Volume1 className="h-4 w-4 shrink-0" aria-hidden="true" />
         ) : (
           <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
         )}
 
-        <span className="hidden sm:inline">{isAudible ? "Trilha" : "Mudo"}</span>
+        <span className="hidden sm:inline">{isEnabled ? "Trilha" : "Mudo"}</span>
 
-        {/* Barras sutis de áudio quando tocando */}
         <span
           aria-hidden="true"
           className={cn(
             "inline-flex h-3 items-end gap-[2px]",
-            !isAudible && "opacity-30"
+            !isEnabled && "opacity-30"
           )}
         >
           <span
             className={cn(
               "w-[2px] rounded-full bg-current",
-              isAudible ? "febtith-eq-bar-1 h-2.5" : "h-1"
+              playing && isEnabled ? "febtith-eq-bar-1 h-2.5" : isEnabled ? "h-1.5" : "h-1"
             )}
           />
           <span
             className={cn(
               "w-[2px] rounded-full bg-current",
-              isAudible ? "febtith-eq-bar-2 h-3" : "h-1.5"
+              playing && isEnabled ? "febtith-eq-bar-2 h-3" : isEnabled ? "h-2.5" : "h-1.5"
             )}
           />
           <span
             className={cn(
               "w-[2px] rounded-full bg-current",
-              isAudible ? "febtith-eq-bar-3 h-2" : "h-1"
+              playing && isEnabled ? "febtith-eq-bar-3 h-2" : isEnabled ? "h-1.5" : "h-1"
             )}
           />
         </span>
       </button>
 
-      {/* Controle de volume — sempre visível no desktop e expansível no mobile */}
       <button
         type="button"
         onClick={() => setSliderOpenMobile((v) => !v)}
