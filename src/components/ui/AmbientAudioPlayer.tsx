@@ -116,21 +116,29 @@ export function AmbientAudioPlayer() {
     function removeUnlockListeners() {
       if (!armedUnlock) return;
       armedUnlock = false;
-      window.removeEventListener("pointerdown", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
-      window.removeEventListener("touchstart", handleFirstInteraction);
+      window.removeEventListener("click", handleFirstInteraction, true);
+      window.removeEventListener("pointerdown", handleFirstInteraction, true);
+      window.removeEventListener("touchend", handleFirstInteraction, true);
+      window.removeEventListener("keydown", handleFirstInteraction, true);
     }
 
     async function handleFirstInteraction(event: Event) {
+      if (userMutedRef.current) {
+        removeUnlockListeners();
+        return;
+      }
+
+      // Se o clique foi diretamente dentro do controle de áudio, deixa o próprio controle agir
       const target = event.target as HTMLElement | null;
       if (target?.closest("[data-febtith-audio-control]")) {
         removeUnlockListeners();
         return;
       }
 
-      removeUnlockListeners();
-      if (!userMutedRef.current) {
-        await startPlayback();
+      const started = await startPlayback();
+      // Só remove os listeners quando o navegador realmente liberar a reprodução
+      if (started) {
+        removeUnlockListeners();
       }
     }
 
@@ -138,9 +146,10 @@ export function AmbientAudioPlayer() {
       startPlayback().then((started) => {
         if (!started && !userMutedRef.current) {
           armedUnlock = true;
-          window.addEventListener("pointerdown", handleFirstInteraction, { passive: true });
-          window.addEventListener("keydown", handleFirstInteraction, { passive: true });
-          window.addEventListener("touchstart", handleFirstInteraction, { passive: true });
+          window.addEventListener("click", handleFirstInteraction, { capture: true, passive: true });
+          window.addEventListener("pointerdown", handleFirstInteraction, { capture: true, passive: true });
+          window.addEventListener("touchend", handleFirstInteraction, { capture: true, passive: true });
+          window.addEventListener("keydown", handleFirstInteraction, { capture: true, passive: true });
         }
       });
     }
