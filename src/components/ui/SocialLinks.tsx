@@ -58,7 +58,7 @@ export function SocialIconBar({
           key={channel.id}
           href={channel.href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label={`${channel.name} — ${channel.handle}`}
           title={`${channel.name} (${channel.handle})`}
           className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 text-[var(--text-muted)] transition-[border-color,color,background-color,transform] duration-[150ms] ease-out hover:-translate-y-0.5 hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--accent-gold)]"
@@ -84,7 +84,7 @@ export function SocialChannelCards({
           key={channel.id}
           href={channel.href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group block text-left no-underline"
         >
           <Card interactive padding="lg" className="flex h-full flex-col justify-between gap-5">

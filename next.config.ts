@@ -6,6 +6,7 @@ const repoBasePath = isGitHubPages ? "/FebTith-Site" : "";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  poweredByHeader: false,
   basePath: repoBasePath,
   assetPrefix: isGitHubPages ? `${repoBasePath}/` : undefined,
   env: {

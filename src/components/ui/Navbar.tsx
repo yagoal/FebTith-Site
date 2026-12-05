@@ -122,7 +122,7 @@ export function Navbar({
             <a
               href={siteConfig.previewVideoUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="febtith-btn febtith-gold-fill inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-4 py-2.5 text-[length:var(--text-sm)] font-semibold shadow-[var(--shadow-gold-glow)] whitespace-nowrap"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -196,7 +196,7 @@ export function Navbar({
               <a
                 href={siteConfig.previewVideoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
                 className="febtith-btn febtith-gold-fill inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-5 py-2.5 text-[length:var(--text-sm)] font-semibold shadow-[var(--shadow-gold-glow)]"
               >

@@ -212,7 +212,7 @@ export function FebTithLanding() {
                     <a
                       href={siteConfig.previewVideoUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="febtith-btn febtith-gold-fill inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--accent-gold)] px-6 py-3 text-[length:var(--text-body)] font-semibold shadow-[var(--shadow-gold-glow)] sm:w-auto"
                     >
                       <Play className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -269,7 +269,7 @@ export function FebTithLanding() {
                 <a
                   href={siteConfig.previewVideoUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="febtith-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-ornate)] bg-[var(--bg-surface)] px-5 py-2.5 text-[length:var(--text-sm)] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-elevated)]"
                 >
                   <Play className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />

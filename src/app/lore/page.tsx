@@ -20,9 +20,33 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Lore — FebTith",
+  title: "Lore — A Árvore dos Reis Caídos",
   description:
-    "Conheça a história de FebTith, começando pelo rito da Árvore dos Reis Caídos e pelos Campos do Primeiro Juramento.",
+    "Leia a lore oficial de FebTith: o rito da Árvore dos Reis Caídos, a Vila do Juramento e os Campos do Primeiro Juramento.",
+  keywords: [
+    "FebTith lore",
+    "história FebTith",
+    "Árvore dos Reis Caídos",
+    "Campos do Primeiro Juramento",
+    "Vila do Juramento",
+    "MMORPG fantasia sombria",
+  ],
+  alternates: {
+    canonical: "/lore/",
+  },
+  openGraph: {
+    title: "Lore de FebTith — A Árvore dos Reis Caídos",
+    description:
+      "Quando um rei morre em FebTith, ele é enterrado entre as raízes da Árvore dos Reis Caídos. Conheça os primeiros registros oficiais do mundo.",
+    images: [
+      {
+        url: assetPath("/assets/og-febtith.jpg"),
+        width: 1200,
+        height: 630,
+        alt: "FebTith — A Árvore dos Reis Caídos",
+      },
+    ],
+  },
 };
 
 export default function LorePage() {

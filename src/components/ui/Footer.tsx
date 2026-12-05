@@ -96,7 +96,7 @@ export function Footer({ features = siteConfig.features }: FooterProps) {
           <a
             href={siteConfig.developer.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex w-fit items-center gap-2 text-[var(--text-muted)] transition-[color] duration-[150ms] ease-out hover:text-[var(--text-primary)]"
           >
             <YYMonochromeMark />
